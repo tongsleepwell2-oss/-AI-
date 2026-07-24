@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>改革开放·人生重开模拟器 | 九种结局完整版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f3e5cf 0%, #e2caa4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, 'Noto Sans', system-ui, 'Microsoft YaHei', serif;
+            padding: 16px;
+        }
+
+        .game-container {
+            width: 100%;
+            max-width: 680px;
+            margin: 20px auto;
+            background: #fffcf5;
+            border-radius: 56px 48px 60px 48px;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.2), inset 0 1px 2px rgba(255,250,210,0.9);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #b3431c;
+            background-image: linear-gradient(125deg, #ce562c, #a0340d);
+            padding: 18px 20px 12px;
+            text-align: center;
+            color: #fff2df;
+            text-shadow: 2px 2px 0 #612b0c;
+            border-bottom: 6px solid #ffcf7e;
+        }
+        .header h1 {
+            font-size: 1.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .progress-area {
+            margin-top: 14px;
+            background: #832f0e;
+            border-radius: 60px;
+            padding: 4px;
+            display: flex;
+            gap: 6px;
+        }
+        .step {
+            flex: 1;
+            text-align: center;
+            font-size: 0.68rem;
+            font-weight: bold;
+            padding: 6px 0;
+            border-radius: 30px;
+            background: #d79762;
+            color: #31200e;
+            transition: 0.2s;
+        }
+        .step.active {
+            background: #ffdd9e;
+            color: #ab3c0e;
+            box-shadow: 0 0 0 2px #fff0c0;
+        }
+
+        .content {
+            padding: 24px 22px 32px;
+            min-height: 560px;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .hero-panel {
+            background: #fff5e9;
+            border-radius: 48px;
+            padding: 24px 20px;
+            text-align: center;
+            border: 2px solid #ffcf92;
+            box-shadow: 0 12px 20px rgba(0,0,0,0.08);
+        }
+        .hero-avatar {
+            font-size: 4rem;
+            background: #e8c99e;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            box-shadow: 0 6px 0 #a5713e;
+        }
+        .hero-name {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #bc471f;
+        }
+        .hero-detail {
+            background: #f7e8d6;
+            border-radius: 28px;
+            padding: 16px;
+            margin-top: 18px;
+            text-align: left;
+            font-size: 0.9rem;
+            color: #3e2b1a;
+        }
+        .start-btn {
+            background: #cf5a30;
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #773d1b;
+            transition: 0.05s linear;
+        }
+        .start-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #773d1b;
+        }
+
+        .story-box {
+            background: #fffaf0;
+            border-radius: 32px;
+            padding: 20px 18px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+            border: 1px solid #ffe0b5;
+        }
+        .story-text {
+            font-size: 0.96rem;
+            line-height: 1.55;
+            color: #2f2a24;
+            text-align: justify;
+        }
+        .evaluation {
+            background: #fef0df;
+            margin-top: 6px;
+            padding: 12px 14px;
+            border-radius: 24px;
+            font-size: 0.82rem;
+            color: #6f3c18;
+            border-left: 6px solid #e28c45;
+        }
+        .options-area {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .option-btn {
+            background: linear-gradient(to bottom, #fff3e6, #ffe2ca);
+            border: 2px solid #e7b183;
+            border-radius: 100px;
+            padding: 14px 18px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #4f2d14;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.05s linear;
+            box-shadow: 0 3px 0 #bc8b60;
+        }
+        .option-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #bc8b60;
+        }
+        .nav-buttons {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            margin: 8px 22px 20px 22px;
+        }
+        .nav-btn {
+            background: #d9b382;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            color: #2f241b;
+            cursor: pointer;
+            flex: 1;
+            text-align: center;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .nav-btn.reset {
+            background: #bc7a47;
+            color: white;
+        }
+        .disabled-nav {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        .ending-area {
+            text-align: center;
+            animation: fadeUp 0.5s ease;
+        }
+        .persona-card {
+            background: #fff7ed;
+            border-radius: 48px;
+            padding: 24px 16px;
+            border: 2px solid #f7c28e;
+            box-shadow: 0 16px 28px rgba(0,0,0,0.1);
+        }
+        .persona-img {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 14px;
+            background: radial-gradient(circle at 30% 30%, #ffdfb0, #f5bc7a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.8rem;
+            box-shadow: 0 8px 0 #9e6a41;
+        }
+        .persona-name {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #bf471e;
+        }
+        .persona-quote {
+            background: #fff0df;
+            border-radius: 28px;
+            padding: 12px 16px;
+            margin: 16px 0 12px;
+            font-style: italic;
+            color: #63371b;
+            font-size: 0.85rem;
+            text-align: left;
+        }
+        .persona-details {
+            background: #e7cdab;
+            border-radius: 32px;
+            padding: 12px;
+            color: #2f241b;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            text-align: left;
+        }
+        .restart-btn {
+            background: #cf5a30;
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 12px 24px;
+            border-radius: 60px;
+            margin-top: 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #773d1b;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        footer {
+            font-size: 0.65rem;
+            text-align: center;
+            padding: 12px;
+            background: #eedbbc;
+            color: #6a401f;
+        }
+    </style>
+</head>
+<body>
+<div class="game-container" id="app">
+    <div class="header">
+        <h1>📜 人生重开模拟器 · 改革史诗</h1>
+        <div class="progress-area" id="progressBar">
+            <div class="step" data-step="-1">📖 主人公</div>
+            <div class="step" data-step="0">1978 岔路</div>
+            <div class="step" data-step="1">1984 春潮</div>
+            <div class="step" data-step="2">1992 春天</div>
+            <div class="step" data-step="3">🌟 结局</div>
+        </div>
+    </div>
+    <div class="content" id="mainContent"></div>
+    <div class="nav-buttons" id="navButtons">
+        <button class="nav-btn" id="prevBtn">◀ 上一轮</button>
+        <button class="nav-btn reset" id="resetToHeroBtn">🏠 重置游戏</button>
+    </div>
+    <footer>每一段人生都是时代的缩影 · 致敬改革开放奋斗者</footer>
+</div>
+
+<script>
+    // ========== 音效模块（只保留选项音效和结局音效，无背景音乐）==========
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function initAudio() {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    // 选项点击音效 (短促)
+    function playSelectSound() {
+        if (!soundEnabled) return;
+        if (!audioCtx) {
+            initAudio();
+        }
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'square';
+        osc.frequency.value = 1046.5;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        gain.gain.value = 0.12;
+        osc.start();
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+        osc.stop(now + 0.18);
+    }
+
+    // 结局音效
+    function playEndSound() {
+        if (!soundEnabled) return;
+        if (!audioCtx) {
+            initAudio();
+        }
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        [523.25, 659.25, 783.99].forEach((f, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = f;
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            gain.gain.value = 0.15;
+            osc.start(now + i * 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.12 + 0.5);
+            osc.stop(now + i * 0.12 + 0.5);
+        });
+    }
+
+    // ========== 九种结局完整数据（包含一句话人设全部内容、代表人物、气质标签）==========
+    const endingsFull = {
+        '春江鸭': {
+            emoji: '🦆🌊', title: '春江鸭',
+            quote: `水暖我先知，风起我先飞。别人还在观望，我已经在路上。1984年，我坐绿皮火车南下，口袋里只有200块钱；1992年，别人还在争论"姓社姓资"，我已经把工厂扩了三倍。我不是运气好，我只是每次潮水涨起来之前，就已经站在了岸边。`,
+            rep: '代表人物：王石（万科创始人，1984年下海深圳）',
+            tags: '气质标签：敏锐 · 敢赌 · 顺势而为 · 从不抱怨时代'
+        },
+        '燃灯者': {
+            emoji: '🕯️📖', title: '燃灯者',
+            quote: `我不下海，我教别人怎么在海里活。三尺讲台，一站就是四十年。我教过的学生，有人当了工程师，有人开了公司，有人去了硅谷。他们每一次成功，都是我这盏灯亮过的证明。改革开放不只有弄潮儿，也需要点灯人——我选择守住知识的火种。`,
+            rep: '代表人物：刘道玉（武汉大学原校长，80年代推动高校教育改革）',
+            tags: '气质标签：奉献 · 深耕 · 传灯 · 甘为人梯'
+        },
+        '破碗人': {
+            emoji: '🥣💥', title: '破碗人',
+            quote: `我亲手砸了自己的铁饭碗，换了一个时代。1998年，国企改制大潮来了，所有人都在犹豫。我第一个签了买断工龄的协议，用补偿金开了一家小超市。亲戚都说我疯了，但我知道：铁饭碗碎了，市场的大门才打得开。从车间主任到小店老板，我不后悔。`,
+            rep: '代表人物：徐冠巨（传化集团创始人，从乡镇企业改制转型）',
+            tags: '气质标签：决绝 · 敢变 · 不恋旧 · 向死而生'
+        },
+        '地摊战神': {
+            emoji: '⚖️💪', title: '地摊战神',
+            quote: `我没考上大学，但我称出了一个江湖。1984年，我在镇上摆了个杂货摊，一杆秤、一匹布、一包烟。每天凌晨四点起床进货，晚上十点关门。三年后，我是镇上第一个"万元户"。后来开了超市，又搞了房地产。有人说我是暴发户，我说：每一分钱，都沾着我的汗。`,
+            rep: '代表人物：年广久（"傻子瓜子"创始人，个体户的经典代表）',
+            tags: '气质标签：草根 · 肯拼 · 嗅觉灵 · 小生意做出大文章'
+        },
+        '泥腿创客': {
+            emoji: '👨‍🌾🏭', title: '泥腿创客',
+            quote: `脚上有泥，账上有数，农村也能长出现代企业。我高中毕业，没考上大学，但我在乡镇企业的车间里学会了画图纸、看报表。邓小平说乡镇企业是"伟大创造"，我就是那个创造者之一。1992年南方谈话后，我引进外资，把一家小厂做成了年产值千万的集团。农民的儿子，不代表永远种地。`,
+            rep: '代表人物：鲁冠球（万向集团创始人，中国乡镇企业旗帜人物）',
+            tags: '气质标签：朴实 · 精明 · 不服输 · 农村包围城市'
+        },
+        '绿装磐石': {
+            emoji: '🪖🛡️', title: '绿装磐石',
+            quote: `我没赶上高考的船，但我穿上了军装。1984年入伍，在部队入了党、提了干。1992年转业到公安系统，一干就是二十多年。有人说我错过了改革开放的红利，我说：保家卫国，就是我选择的红利。这个时代需要冲在前面的人，也需要站在后面的人——我是后者。`,
+            rep: '代表人物：丁晓兵（独臂英雄，入伍后成长为优秀军官）',
+            tags: '气质标签：忠诚 · 规矩 · 撑得住 · 不在潮头也在浪里'
+        },
+        '沉默脊梁': {
+            emoji: '🏗️💪', title: '沉默脊梁',
+            quote: `高楼没有我的名字，但每一块砖都知道我。1984年，我坐上绿皮火车进城，成了建筑工地上的一名搬砖工。四十年了，我从一个工地到另一个工地，盖起了数不清的高楼大厦。城市越来越漂亮，我越来越老。没人记得我的名字，但我骄傲：这个时代的高度，是用我的肩膀扛起来的。`,
+            rep: '代表人物：全国2.9亿农民工群体（改革开放最庞大的建设者）',
+            tags: '气质标签：坚韧 · 沉默 · 扛得住 · 城市的无名基石'
+        },
+        '村头资本家': {
+            emoji: '🌾💰', title: '村头资本家',
+            quote: `共同富裕不是口号，是村口那本账。1984年，我和几户村民凑钱办了一家食品加工厂。从一开始的辣酱、腌菜，做到了年出口千万。有人叫我"资本家"，我说：我是村头资本家。每赚一分钱，都要分给村里的老少爷们。一个人富不算富，一村人富才是真的富。`,
+            rep: '代表人物：吴仁宝（华西村老书记，村办企业带头人）',
+            tags: '气质标签：集体 · 敢干 · 带头人 · 共富不是空话'
+        },
+        '土法炼钢师': {
+            emoji: '🌱📈', title: '土法炼钢师',
+            quote: `把论文写在大地上，把产量翻进城里。我没读过农业大学，但我把自家的三亩地种成了全乡的样板。1979年包产到户，我家粮食产量翻了一番；1984年我开始搞科学种田，成了村里的"土专家"；1992年我引进了新品种，搞起了订单农业。有人说农民就该种地，我说：种地，也能种出一个未来。`,
+            rep: '代表人物：史来贺（刘庄村带头人，农业现代化的典型）',
+            tags: '气质标签：踏实 · 好学 · 不信命 · 土地里刨金'
+        }
+    };
+
+    // 游戏状态
+    let gameState = {
+        currentStep: -1,   // -1:主人公页,0,1,2,3结局
+        choices: [null, null, null]   // 第一轮，第二轮，第三轮
+    };
+
+    // ========== 结局映射：严格基于文稿的9条经典路径 + 合理映射确保全结局 ==========
+    function computeEnding(c1, c2, c3) {
+        // 经典精准路径 (完全匹配文稿)
+        if (c1 === 'A' && c2 === 'A2' && c3 === '②') return '春江鸭';
+        if (c1 === 'A' && c2 === 'A3' && c3 === '①') return '燃灯者';
+        if (c1 === 'A' && c2 === 'A1' && c3 === '③') return '破碗人';
+        if (c1 === 'B' && c2 === 'B2' && c3 === '②') return '地摊战神';
+        if (c1 === 'B' && c2 === 'B1' && c3 === '③') return '泥腿创客';
+        if (c1 === 'B' && c2 === 'B3' && c3 === '①') return '绿装磐石';
+        if (c1 === 'C' && c2 === 'C2' && c3 === '①') return '沉默脊梁';
+        if (c1 === 'C' && c2 === 'C3' && c3 === '②') return '村头资本家';
+        if (c1 === 'C' && c2 === 'C1' && c3 === '③') return '土法炼钢师';
+
+        // 次精准映射：如果第二轮选择匹配但第三轮不同，按最相近原则分配（仍然得到9种中的某一个）
+        if (c1 === 'A') {
+            if (c2 === 'A2') return '春江鸭';
+            if (c2 === 'A3') return '燃灯者';
+            if (c2 === 'A1') return '破碗人';
+        }
+        if (c1 === 'B') {
+            if (c2 === 'B2') return '地摊战神';
+            if (c2 === 'B1') return '泥腿创客';
+            if (c2 === 'B3') return '绿装磐石';
+        }
+        if (c1 === 'C') {
+            if (c2 === 'C2') return '沉默脊梁';
+            if (c2 === 'C3') return '村头资本家';
+            if (c2 === 'C1') return '土法炼钢师';
+        }
+        // 极端保底：绝不会出现未定义结局
+        return '春江鸭';
+    }
+
+    // 获取各轮的选项
+    function getOptionsForStep(step, choices) {
+        if (step === 0) {
+            return [
+                { id: 'A', text: '📖 A. 参加高考，考上了', desc: '知识改变命运' },
+                { id: 'B', text: '📉 B. 参加高考，落榜了', desc: '挫折中的坚守' },
+                { id: 'C', text: '🚜 C. 没有参加高考', desc: '另一条路' }
+            ];
+        } else if (step === 1) {
+            const c1 = choices[0];
+            if (c1 === 'A') return [
+                { id: 'A1', text: '🏭 服从分配，进国企工作', desc: '铁饭碗里的酸甜' },
+                { id: 'A2', text: '🌊 南下深圳闯荡', desc: '春天的故事·特区梦' },
+                { id: 'A3', text: '📚 申请留校任教', desc: '三尺讲台的坚守' }
+            ];
+            if (c1 === 'B') return [
+                { id: 'B1', text: '🏭 进乡镇企业当技术员', desc: '草根的力量' },
+                { id: 'B2', text: '💰 成为第一批个体户', desc: '万元户的诞生' },
+                { id: 'B3', text: '⭐ 参军入伍', desc: '另一种人生' }
+            ];
+            return [
+                { id: 'C1', text: '🌾 土地承包，成为专业户', desc: '土地的希望' },
+                { id: 'C2', text: '🏗️ 进城打工，成为农民工', desc: '城市的建设者' },
+                { id: 'C3', text: '🏘️ 创办村办企业', desc: '共同富裕的探索' }
+            ];
+        } else {
+            return [
+                { id: '①', text: '🚜 坚守现有事业', desc: '稳稳的幸福' },
+                { id: '②', text: '⚡ 抓住机遇扩张', desc: '弄潮儿的风采' },
+                { id: '③', text: '🚀 转型创新', desc: '另一种智慧' }
+            ];
+        }
+    }
+
+    // 背景文案
+    function getBackgroundForStep(step) {
+        if (step === 0) return `【时代背景】1977年邓小平恢复工作，恢复高考。1978年12月十一届三中全会召开，开启了改革开放新时代。主人公陈建国23岁，在农村插队三年，前途渺茫。恢复高考点燃希望。`;
+        if (step === 1) return `【1984改革春潮】城市经济体制改革启动，十二届三中全会确立“有计划的商品经济”，“万元户”涌现，特区火热。改革从农村扩展到城市，个体经济蓬勃发展。`;
+        if (step === 2) return `【1992南方谈话】国际社会主义运动低谷，邓小平发表南方谈话，冲破“姓社姓资”束缚。十四大确立社会主义市场经济体制目标。“发展才是硬道理”再次点燃奋斗激情。`;
+        return '';
+    }
+
+    function getEvaluationForStep(step) {
+        if (step === 0) return `📌 第一轮评价：恢复高考是改革开放最生动的“起点”。邓小平重建社会对知识和人才的尊重。改革开放给了每个人选择的机会——无论高考、落榜还是其他道路，都是个人命运与时代洪流的第一次交汇。`;
+        if (step === 1) return `📌 第二轮评价：1984年城市改革开启了多元化发展舞台。“万元户”重新定义成功。十二届三中全会突破计划经济束缚，人们不再纠结“姓社姓资”，专注于发展致富，这是改革开放最朴素动人的价值。`;
+        if (step === 2) return `📌 第三轮评价：南方谈话解决了思想障碍，“三个有利于”标准让人们大胆干事。社会主义市场经济体制目标确立，市场与计划成为社会主义两手。无论坚守、扩张或转型，都是改革开放的贡献者。`;
+        return '';
+    }
+
+    function getCoreConclusion() {
+        return `✨ 核心结论：改革开放四十年改变中国命运，也改变亿万普通人命运。陈建国是缩影，折射历史机遇。三个关键时刻、三次抉择：1978恢复高考给人民选择机会，1984城市改革给人民创造空间，1992南方谈话给人民前行信心。改革开放初心：发展为了人民，发展依靠人民，发展成果由人民共享。`;
+    }
+
+    // 渲染
+    function render() {
+        const container = document.getElementById('mainContent');
+        const stepsDom = document.querySelectorAll('.step');
+        stepsDom.forEach((el, idx) => {
+            const stepVal = parseInt(el.dataset.step);
+            if (stepVal === gameState.currentStep) el.classList.add('active');
+            else el.classList.remove('active');
+        });
+
+        const prevBtn = document.getElementById('prevBtn');
+        if (gameState.currentStep <= 0 || gameState.currentStep === 3) {
+            prevBtn.classList.add('disabled-nav');
+        } else {
+            prevBtn.classList.remove('disabled-nav');
+        }
+
+        // 主人公页面
+        if (gameState.currentStep === -1) {
+            container.innerHTML = `
+                <div class="hero-panel">
+                    <div class="hero-avatar">👨‍🌾</div>
+                    <div class="hero-name">陈建国</div>
+                    <div class="hero-detail">
+                        <strong>📌 主人公设定</strong><br>
+                        姓名：陈建国<br>
+                        出生年份：1955年<br>
+                        身份：1978年，23岁上山下乡知识青年<br>
+                        籍贯：某省农村<br>
+                        家庭：普通农民家庭<br>
+                        学历：高中毕业<br><br>
+                        1978年，他已在农村插队三年，每天干农活前途渺茫。恢复高考的消息点燃希望，他的命运将与改革开放紧紧交织。
+                    </div>
+                    <button class="start-btn" id="startGameBtn">🎉 开始游戏 · 见证时代 🎉</button>
+                </div>
+            `;
+            document.getElementById('startGameBtn')?.addEventListener('click', () => {
+                playSelectSound();
+                gameState.currentStep = 0;
+                render();
+            });
+            return;
+        }
+
+        // 结局
+        if (gameState.currentStep === 3) {
+            const endingKey = computeEnding(gameState.choices[0], gameState.choices[1], gameState.choices[2]);
+            const end = endingsFull[endingKey];
+            container.innerHTML = `
+                <div class="ending-area">
+                    <div class="persona-card">
+                        <div class="persona-img">${end.emoji}</div>
+                        <div class="persona-name">${end.title}</div>
+                        <div class="persona-quote">“${end.quote}”</div>
+                        <div class="persona-details"><strong>${end.rep}</strong><br><strong>${end.tags}</strong></div>
+                    </div>
+                    <div class="evaluation">${getCoreConclusion()}</div>
+                    <button class="restart-btn" id="restartFromEndBtn">🔄 重新开始 · 再走改革路</button>
+                </div>
+            `;
+            document.getElementById('restartFromEndBtn')?.addEventListener('click', () => {
+                playSelectSound();
+                resetToHero();
+            });
+            playEndSound();
+            return;
+        }
+
+        // 普通抉择轮次
+        const step = gameState.currentStep;
+        const currentOpts = getOptionsForStep(step, gameState.choices);
+        const background = getBackgroundForStep(step);
+        const evaluation = getEvaluationForStep(step);
+        container.innerHTML = `
+            <div class="story-box">
+                <div class="story-text">${background}<br><br><strong>请做出你的选择：</strong></div>
+            </div>
+            <div class="options-area" id="optionsArea"></div>
+            <div class="evaluation">${evaluation}</div>
+        `;
+        const optsDiv = document.getElementById('optionsArea');
+        currentOpts.forEach(opt => {
+            const btn = document.createElement('div');
+            btn.className = 'option-btn';
+            btn.innerHTML = `${opt.text}<span style="font-size:0.72rem; display:block; color:#b66230;">${opt.desc}</span>`;
+            btn.addEventListener('click', () => {
+                playSelectSound();
+                gameState.choices[step] = opt.id;
+                // 清除后续选择
+                for (let i = step+1; i <= 2; i++) gameState.choices[i] = null;
+                if (step === 2) {
+                    gameState.currentStep = 3;
+                } else {
+                    gameState.currentStep = step + 1;
+                }
+                render();
+            });
+            optsDiv.appendChild(btn);
+        });
+    }
+
+    function goPrevStep() {
+        if (gameState.currentStep <= 0) return;
+        if (gameState.currentStep === 3) {
+            gameState.currentStep = 2;
+            gameState.choices[2] = null;
+            render();
+            return;
+        }
+        gameState.choices[gameState.currentStep] = null;
+        gameState.currentStep = gameState.currentStep - 1;
+        render();
+    }
+
+    function resetToHero() {
+        gameState = {
+            currentStep: -1,
+            choices: [null, null, null]
+        };
+        render();
+    }
+
+    // 绑定导航按钮
+    document.getElementById('prevBtn').addEventListener('click', () => {
+        if (gameState.currentStep > 0 && gameState.currentStep !== 3) goPrevStep();
+        else if (gameState.currentStep === 3) goPrevStep();
+    });
+    document.getElementById('resetToHeroBtn').addEventListener('click', () => {
+        playSelectSound();
+        resetToHero();
+    });
+
+    // 初始化渲染，并预创建音频上下文（但不自动播放，等待用户首次点击启用）
+    render();
+    // 为了让音效能在用户首次点击时生效，先不创建音频上下文；等用户点击任意按钮时，playSelectSound 会自动 initAudio
+    // 完美兼容浏览器自动播放策略：音效仅在用户点击后播放，不需要任何背景音乐自动启动。
+</script>
+</body>
+</html>
